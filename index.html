@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>10をつくろう！タイムゲーム</title>
+<title>ほすうゲーム</title>
 <style>
 :root{--ink:#24304a;--muted:#627084;--coral:#e95959;--blue:#2b7bbb;--bg:#e8f5f8;--card:#fffdf7;--line:#c9dde6;--good:#2e9e5b;--bad:#d64545}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -18,28 +18,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .badge{display:grid;width:48px;height:48px;flex:none;place-items:center;border-radius:14px;background:var(--coral);color:#fff;font-size:1.9rem;font-weight:900;box-shadow:0 5px 0 #c94444;transform:rotate(-4deg)}
 .brand small{display:block;color:var(--muted);font-weight:800;letter-spacing:.08em;font-size:.78rem}
-.brand h1{margin:-2px 0 0;font-size:clamp(1.25rem,3vw,1.9rem);white-space:nowrap}
+.brand h1{margin:-2px 0 0;font-size:clamp(1rem,3vw,1.9rem);white-space:nowrap}
+.brand>div{min-width:0}
 .actions{display:flex;gap:7px;flex:none}
-.util{min-height:44px;padding:6px 14px;border:2px solid #aebbc3;border-radius:12px;background:#fff;color:#33425a;font-weight:800}
+.util{min-height:44px;padding:6px 14px;white-space:nowrap;border:2px solid #aebbc3;border-radius:12px;background:#fff;color:#33425a;font-weight:800}
 .screen{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:10px}
 .hidden{display:none!important}
 /* home */
 .home-wrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6px 2px}
 .nick-box{width:min(560px,100%);text-align:center}
 .nick-box label{font-weight:900;font-size:1.1rem}
-.nick-box input{width:100%;margin-top:8px;padding:14px;font-size:1.4rem;text-align:center;border:3px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+.nick-box input{width:100%;margin-top:6px;padding:10px;font-size:1.4rem;text-align:center;border:3px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
 .name-choices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .name-choices button{padding:8px 16px;border:2px solid var(--line);border-radius:999px;background:#f2fbff;font-weight:800;color:var(--ink)}
 .name-choices button.selected{border-color:var(--blue);background:#dcefff}
 .hint{color:var(--muted);font-size:.85rem;margin-top:8px}
-.start-btn{width:min(560px,100%);padding:18px;border:0;border-radius:20px;background:var(--coral);color:#fff;font-size:1.7rem;font-weight:900;box-shadow:0 6px 0 #c94444}
+.start-btn{width:min(560px,100%);padding:14px;border:0;border-radius:20px;background:var(--coral);color:#fff;font-size:1.7rem;font-weight:900;box-shadow:0 6px 0 #c94444}
 .start-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c94444}
 .home-best{font-weight:800;color:var(--muted)}
 .settings{width:min(680px,100%);border:3px solid #83cfea;border-radius:20px;background:#f2fbff;padding:14px 16px}
 .settings h2{margin:0 0 10px;color:#26799b;font-size:1.1rem}
 .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
 .settings-grid label{font-weight:800;display:flex;flex-direction:column;gap:5px}
-.settings-grid select{padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.settings-grid select{padding:8px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .io-box{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
 .io-box h3{margin:0 0 8px;font-size:1rem;color:#26799b}
 .io-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -51,7 +52,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .progress{height:12px;border-radius:999px;background:#e3edf2;overflow:hidden;margin:8px 0 2px;flex:none}
 .progress>div{height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .25s}
 .equation-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.equation{display:flex;align-items:center;gap:.18em;font-size:clamp(3rem,11vw,6.2rem);font-weight:900;line-height:1.1}
+.equation{display:flex;align-items:center;gap:.18em;font-size:clamp(2.6rem,11vw,6.2rem);white-space:nowrap;font-weight:900;line-height:1.1}
 .equation .box{display:grid;place-items:center;min-width:1.25em;height:1.25em;padding:0 .08em;border:.07em solid var(--coral);border-radius:.22em;background:#fff7f7;color:var(--coral)}
 .equation .box.filled{background:#ffe9e9}
 .tape{width:min(760px,94%);height:34px;display:flex;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
@@ -67,7 +68,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .grid button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(36,48,74,.25)}
 .grid button:disabled{opacity:.55;cursor:default}
 .game-btns{display:flex;gap:8px;justify-content:center;margin-top:8px;flex:none}
-.game-btns button{padding:10px 22px;border:2px solid #aebbc3;border-radius:12px;background:#fff;font-weight:900;color:#33425a}
+.game-btns button{flex:1;max-width:240px;padding:10px 6px;white-space:nowrap;border:2px solid #aebbc3;border-radius:12px;background:#fff;font-weight:900;color:#33425a}
 /* result */
 .result-wrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
 .result-wrap h2{margin:0;font-size:clamp(1.6rem,5vw,2.4rem)}
@@ -92,10 +93,76 @@ th{background:#f2fbff}
 .teacher-names button.selected{border-color:var(--blue);background:#dcefff}
 .graph{width:100%;max-width:760px;height:auto;background:#fff;border:2px solid var(--line);border-radius:14px}
 .empty{color:var(--muted);font-weight:800;padding:18px 0;text-align:center}
+/* cover / setup */
+.cover-wrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6px 2px}
+.cover-lead{font-weight:900;color:var(--muted);text-align:center;margin:0}
+.mode-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(980px,100%)}
+.mode-card{border:3px solid var(--line);border-radius:20px;background:#fff;padding:18px 14px;text-align:center;color:var(--ink);box-shadow:0 4px 0 rgba(36,48,74,.15)}
+.mode-card:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(36,48,74,.15)}
+.mode-card .mode-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;margin-bottom:8px}
+.mode-card h2{margin:0 0 8px;font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.35}
+.mode-card p{margin:0;color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.5}
+.mode-icon{display:block;margin:0 auto 10px;width:min(190px,92%)}
+.mode-icon svg{display:block;width:100%;height:auto}
+.mode-icon text{font-family:inherit;font-weight:900;fill:var(--ink)}
+.home-link{align-self:flex-start;padding:9px 16px;border:2px solid #0f7a7a;border-radius:999px;background:#fff;color:#0f6b6b;font-weight:900;text-decoration:none;white-space:nowrap}
+.steps{display:flex;gap:5px;white-space:nowrap;font-size:.92rem;justify-content:center;align-items:center;font-weight:900;color:var(--muted);flex-wrap:wrap;text-align:center}
+.steps .on{color:#fff;background:var(--blue);border-radius:999px;padding:3px 12px}
+.setup-wrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 2px}
+.setup-title{margin:0;font-size:clamp(1.3rem,4vw,2rem);text-align:center}
+.setup-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:10px}
+.back-btn{padding:9px 18px;border:2px solid #aebbc3;border-radius:12px;background:#fff;font-weight:900;color:#33425a;white-space:nowrap}
+.settings{display:block}
+.settings-grid select:disabled{opacity:.55}
+/* countdown */
+.game-stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,253,247,.88);z-index:5;border-radius:16px}
+.countdown span{font-size:clamp(6rem,26vw,12rem);font-weight:900;color:var(--coral);animation:pop .45s ease}
+/* bond diagram (mode 1) */
+.bond{width:min(560px,96%);display:flex;flex-direction:column;align-items:center}
+.bond-top{display:grid;place-items:center;min-width:2.1em;height:1.6em;padding:0 .25em;border:.09em solid var(--ink);border-radius:.35em;background:#fff;font-size:clamp(2.4rem,9vw,4.2rem);font-weight:900;line-height:1}
+.bond-top.box{border-color:var(--coral);background:#fff7f7;color:var(--coral)}
+.bond-top.box.filled{background:#ffe9e9}
+.bond svg{width:min(340px,70%);height:52px;display:block}
+.bond-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.bond-cell{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.bond-num{display:grid;place-items:center;min-width:1.9em;height:1.5em;padding:0 .2em;border:.09em solid var(--ink);border-radius:.35em;background:#fff;font-size:clamp(2.2rem,8vw,3.8rem);font-weight:900;line-height:1}
+.bond-num.box{border-color:var(--coral);background:#fff7f7;color:var(--coral)}
+.bond-num.box.filled{background:#ffe9e9}
+.blocks{min-height:52px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:flex-start;max-width:220px}
+.blocks .qmark{font-size:1.6rem;font-weight:900;color:var(--muted)}
+.blk{width:26px;height:26px;flex:none}
+.blk.circle{border-radius:50%;background:#f28c28;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.blk.square{border-radius:5px;background:#2b7bbb;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.blk.ladybug{border-radius:50%;background:radial-gradient(circle at 50% 18%,#333 0 22%,transparent 23%),radial-gradient(circle at 32% 55%,#333 0 11%,transparent 12%),radial-gradient(circle at 68% 55%,#333 0 11%,transparent 12%),radial-gradient(circle at 50% 78%,#333 0 11%,transparent 12%),linear-gradient(to right,transparent 47%,#333 47%,#333 53%,transparent 53%),#e95959}
 @media (max-width:640px){
-  .brand h1{font-size:1.15rem}.badge{width:40px;height:40px;font-size:1.5rem}
-  .settings-grid{grid-template-columns:1fr}
+  .brand h1{font-size:.98rem}.brand small{font-size:.68rem}.badge{width:38px;height:38px;font-size:1.4rem}
+  .settings-grid{grid-template-columns:1fr 1fr;gap:8px 10px}
+  .settings{padding:12px}
   .util{padding:6px 10px}
+  .mode-list{grid-template-columns:1fr;gap:10px}
+  .mode-card{padding:12px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-areas:"icon num" "icon title" "icon desc";column-gap:12px;align-items:center;text-align:left}
+  .mode-icon{grid-area:icon;width:128px;margin:0}
+  .mode-card .mode-num{grid-area:num;width:28px;height:28px;margin:0 0 3px}
+  .mode-card h2{grid-area:title;margin-bottom:4px}
+  .mode-card p{grid-area:desc}
+  .card{padding:10px 12px 12px}
+  .status{font-size:.92rem;gap:4px 12px}
+  .game-btns button{font-size:.95rem}
+  .bond svg{height:40px}
+  .blk{width:22px;height:22px}
+  .blocks{min-height:48px}
+  .setup-wrap{gap:8px}
+  .setup-title{font-size:1.25rem}
+  .nick-box label{font-size:1rem}
+  .hint{font-size:.78rem;margin-top:5px}
+  .settings h2{font-size:1rem;margin-bottom:7px}
+  .settings-grid label{gap:3px;font-size:.95rem}
+  .name-choices{margin-top:6px}
+  .name-choices button{padding:5px 14px}
+  .setup-foot{padding-top:7px;gap:6px}
+  .start-btn{padding:12px;font-size:1.5rem}
+  .steps{font-size:.85rem}
 }
 </style>
 <style id="icoa-home-link-style">
@@ -160,43 +227,116 @@ th{background:#f2fbff}
 <body>
 <div class="app"><div class="card">
   <div class="top">
-    <div class="brand"><div class="badge">＋</div><div><small>ほすう タイムゲーム</small><h1>10をつくろう！</h1></div></div>
+    <div class="brand"><div class="badge">＋</div><div><small>ほすうゲーム</small><h1 id="brandTitle">モードを えらんでね</h1></div></div>
     <div class="actions">
-      <button type="button" class="util" id="settingsBtn">⚙ 設定</button>
       <button type="button" class="util" id="recordsBtn">📈 きろく</button>
     </div>
   </div>
 
-  <!-- home -->
-  <section class="screen" id="screen-home">
-    <div class="home-wrap">
+  <!-- cover -->
+  <section class="screen" id="screen-cover">
+    <div class="cover-wrap">
+      <div class="steps"><span class="on">1 モード</span><span>→</span><span>2 せってい</span><span>→</span><span>3 スタート</span></div>
+      <p class="cover-lead">どのモードで あそぶ？</p>
+      <div class="mode-list">
+        <button type="button" class="mode-card" data-mode="decompose">
+          <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 180 112" role="img" aria-label="5が2と□に分かれる分解図">
+            <rect x="65" y="4" width="50" height="38" rx="9" fill="#fff" stroke="#24304a" stroke-width="3"/>
+            <text x="90" y="34" text-anchor="middle" font-size="29">5</text>
+            <path d="M90 42 L45 66 M90 42 L135 66" fill="none" stroke="#24304a" stroke-width="3" stroke-linecap="round"/>
+            <rect x="18" y="68" width="54" height="40" rx="9" fill="#ffd9a8" stroke="#24304a" stroke-width="3"/>
+            <text x="45" y="99" text-anchor="middle" font-size="29">2</text>
+            <rect x="108" y="68" width="54" height="40" rx="9" fill="#fff7f7" stroke="#e95959" stroke-width="3"/>
+          </svg></span>
+          <span class="mode-num">1</span>
+          <h2>いくつといくつ<br>～□をつくろう～</h2>
+          <p>数が いくつと いくつに<br>分かれるか 考えよう</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="ten">
+          <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 180 112" role="img" aria-label="7たす□は10とテープ図">
+            <text x="24" y="40" text-anchor="middle" font-size="34">7</text>
+            <text x="54" y="40" text-anchor="middle" font-size="30">＋</text>
+            <rect x="72" y="8" width="36" height="36" rx="8" fill="#fff7f7" stroke="#e95959" stroke-width="3"/>
+            <text x="126" y="40" text-anchor="middle" font-size="30">＝</text>
+            <text x="158" y="40" text-anchor="middle" font-size="34">10</text>
+            <rect x="10" y="62" width="112" height="32" fill="#ffd9a8"/>
+            <rect x="122" y="62" width="48" height="32" fill="#bfe3f5"/>
+            <path d="M26 62v32M42 62v32M58 62v32M74 62v32M90 62v32M106 62v32M122 62v32M138 62v32M154 62v32" stroke="#24304a" stroke-width="1.6"/>
+            <rect x="10" y="62" width="160" height="32" rx="7" fill="none" stroke="#24304a" stroke-width="3"/>
+            <text x="66" y="86" text-anchor="middle" font-size="20">7</text>
+          </svg></span>
+          <span class="mode-num">2</span>
+          <h2>10をつくろう</h2>
+          <p>10になる数を<br>タイムゲームで</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="range">
+          <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 180 112" role="img" aria-label="合計が5、10、15、20と変わる">
+            <rect x="2" y="6" width="40" height="36" rx="10" fill="#ffe3ec" stroke="#24304a" stroke-width="2.4"/>
+            <rect x="47" y="6" width="40" height="36" rx="10" fill="#fff3c4" stroke="#24304a" stroke-width="2.4"/>
+            <rect x="92" y="6" width="40" height="36" rx="10" fill="#ffe9e9" stroke="#e95959" stroke-width="3.4"/>
+            <rect x="137" y="6" width="40" height="36" rx="10" fill="#d9f2e2" stroke="#24304a" stroke-width="2.4"/>
+            <text x="22" y="32" text-anchor="middle" font-size="21">5</text>
+            <text x="67" y="32" text-anchor="middle" font-size="21">10</text>
+            <text x="112" y="32" text-anchor="middle" font-size="21">15</text>
+            <text x="157" y="32" text-anchor="middle" font-size="21">20</text>
+            <text x="30" y="94" text-anchor="middle" font-size="32">8</text>
+            <text x="60" y="94" text-anchor="middle" font-size="28">＋</text>
+            <rect x="78" y="64" width="34" height="34" rx="8" fill="#fff7f7" stroke="#e95959" stroke-width="3"/>
+            <text x="128" y="94" text-anchor="middle" font-size="28">＝</text>
+            <text x="160" y="94" text-anchor="middle" font-size="32">15</text>
+          </svg></span>
+          <span class="mode-num">3</span>
+          <h2>5～20をつくろう</h2>
+          <p>合計を えらんで<br>タイムゲームで</p>
+        </button>
+      </div>
+      <a class="home-link icoa-home-link" href="https://icoaplus.github.io/materials/">⌂ ホームにもどる</a>
+    </div>
+  </section>
+
+  <!-- setup -->
+  <section class="screen hidden" id="screen-home">
+    <div class="setup-wrap">
+      <div class="steps"><span>1 モード</span><span>→</span><span class="on">2 せってい</span><span>→</span><span>3 スタート</span></div>
+      <h2 class="setup-title" id="setupTitle"></h2>
       <div class="nick-box">
         <label for="nickname">ニックネーム</label>
         <input id="nickname" type="text" maxlength="12" autocomplete="off" placeholder="名前を入力してね">
         <div class="name-choices" id="nameChoices"></div>
         <div class="hint">「teacher」と入力すると、みんなの記録を見られます。</div>
       </div>
-      <button type="button" class="start-btn" id="startBtn">スタート</button>
       <div class="home-best" id="homeBest"></div>
-      <div class="settings hidden" id="settingsPanel">
-        <h2>⚙ 設定</h2>
+      <div class="settings" id="settingsPanel">
+        <h2>⚙ せってい（スタート前に えらんでね）</h2>
         <div class="settings-grid">
-          <label>合計の数<select id="targetSelect"></select></label>
+          <label id="targetLabel">合計の数<select id="targetSelect"></select></label>
           <label>□の場所
             <select id="blankSelect">
               <option value="right">右のみ</option>
               <option value="left">左のみ</option>
               <option value="random">左右ランダム</option>
+              <option value="top">上（全体）</option>
             </select></label>
-          <label>テープ図
+          <label id="tapeLabel">テープ図
             <select id="tapeSelect">
               <option value="on">表示</option>
               <option value="off">非表示</option>
             </select></label>
-          <label>テープ図の境界線
+          <label id="boundaryLabel">テープ図の境界線
             <select id="boundarySelect">
               <option value="on">あり（1ずつ区切る）</option>
               <option value="off">なし</option>
+            </select></label>
+          <label id="blockLabel">ブロック
+            <select id="blockSelect">
+              <option value="on">あり</option>
+              <option value="off">なし（数字のみ）</option>
+            </select></label>
+          <label id="blockStyleLabel">ブロックの形
+            <select id="blockStyleSelect">
+              <option value="circle">〇ボタン</option>
+              <option value="square">□ブロック</option>
+              <option value="ladybug">テントウムシ</option>
             </select></label>
           <label>音
             <select id="soundSelect">
@@ -204,8 +344,8 @@ th{background:#f2fbff}
               <option value="off">なし</option>
             </select></label>
         </div>
-        <div class="io-box">
-          <h3>記録の取り込み・書き出し</h3>
+        <details class="io-box">
+          <summary style="font-weight:900;color:#26799b;cursor:pointer">記録の取り込み・書き出し（先生用）</summary>
           <div class="io-row">
             <label class="file-label" for="importFile">JSONファイルを選ぶ</label>
             <input type="file" id="importFile" accept=".json,application/json" class="hidden">
@@ -214,8 +354,12 @@ th{background:#f2fbff}
           </div>
           <textarea id="importText" placeholder="書き出したJSONをここに貼り付け"></textarea>
           <div class="io-msg" id="ioMsg"></div>
-        </div>
+        </details>
       </div>
+    </div>
+    <div class="setup-foot">
+      <button type="button" class="start-btn" id="startBtn">スタート</button>
+      <button type="button" class="back-btn" id="backCoverBtn">← モードをえらびなおす</button>
     </div>
   </section>
 
@@ -225,10 +369,14 @@ th{background:#f2fbff}
       <span id="stName"></span><span id="stCount"></span><span id="stTimer">⏱ 0.00秒</span><span id="stBest"></span>
     </div>
     <div class="progress"><div id="progressBar"></div></div>
-    <div class="equation-wrap">
-      <div class="equation" id="equation"></div>
-      <div class="tape" id="tape"><div class="part left" id="tapeLeft"></div><div class="part right" id="tapeRight"></div></div>
-      <div class="feedback" id="feedback">こたえを タッチ</div>
+    <div class="game-stage">
+      <div class="equation-wrap">
+        <div class="equation" id="equation"></div>
+        <div class="bond hidden" id="bond"></div>
+        <div class="tape" id="tape"><div class="part left" id="tapeLeft"></div><div class="part right" id="tapeRight"></div></div>
+        <div class="feedback" id="feedback">こたえを タッチ</div>
+      </div>
+      <div class="countdown hidden" id="countdown"><span id="countdownNum">3</span></div>
     </div>
     <div class="grid" id="grid"></div>
     <div class="game-btns">
@@ -277,8 +425,9 @@ const fmt=n=>Number(n).toFixed(2)+"秒";
 let players=loadPlayers();
 let selectedId=localStorage.getItem(SEL)||"";
 let settings=loadSettings();
-let screen="home", questions=[], index=0, mistakes=0, firstTry=0, hadError=false;
-let locked=false, entered=null, paused=false, startedAt=0, elapsedBefore=0, timerId=null, pendingId=null;
+let screen="cover", questions=[], index=0, mistakes=0, firstTry=0, hadError=false;
+let locked=false, entered=null, paused=false, counting=false, countIds=[];
+let startedAt=0, elapsedBefore=0, timerId=null, pendingId=null;
 let teacherSelected=new Set();
 
 function loadPlayers(){
@@ -286,17 +435,27 @@ function loadPlayers(){
   catch(e){return[];}
 }
 function savePlayers(){try{localStorage.setItem(STORE,JSON.stringify(players));return true;}catch(e){return false;}}
+const MODES={decompose:"いくつといくつ～□をつくろう～",ten:"10をつくろう",range:"5～20をつくろう"};
+let mode="ten";
 function loadSettings(){
-  const d={target:10,blankMode:"right",boundaryOn:true,tapeOn:true,soundOn:true};
+  const d={target:10,blankMode:"right",boundaryOn:true,tapeOn:true,soundOn:true,
+    mode:"ten",decompTarget:5,decompBlank:"right",blockOn:true,blockStyle:"circle"};
   try{const s=JSON.parse(localStorage.getItem(SETTINGS)||"{}");
     if(Number.isFinite(s.target))d.target=Math.min(20,Math.max(5,s.target));
     if(["right","left","random"].includes(s.blankMode))d.blankMode=s.blankMode;
     if(typeof s.boundaryOn==="boolean")d.boundaryOn=s.boundaryOn;
     if(typeof s.tapeOn==="boolean")d.tapeOn=s.tapeOn;
     if(typeof s.soundOn==="boolean")d.soundOn=s.soundOn;
+    if(MODES[s.mode])d.mode=s.mode;
+    if(Number.isFinite(s.decompTarget))d.decompTarget=Math.min(10,Math.max(3,s.decompTarget));
+    if(["right","left","top","random"].includes(s.decompBlank))d.decompBlank=s.decompBlank;
+    if(typeof s.blockOn==="boolean")d.blockOn=s.blockOn;
+    if(["circle","square","ladybug"].includes(s.blockStyle))d.blockStyle=s.blockStyle;
   }catch(e){}
   return d;
 }
+function effTarget(){return mode==="decompose"?settings.decompTarget:mode==="ten"?10:settings.target;}
+function effBlank(){return mode==="decompose"?settings.decompBlank:settings.blankMode;}
 function saveSettings(){try{localStorage.setItem(SETTINGS,JSON.stringify(settings));}catch(e){}}
 function selected(){return players.find(p=>p.id===selectedId)||null;}
 function playerByName(name){return players.find(p=>p.name===name)||null;}
@@ -307,9 +466,10 @@ function ensurePlayer(name){
   return p;
 }
 function recBlank(r){return r.blankMode||"right";}
-function bestFor(player,target,blankMode){
+function recMode(r){return MODES[r.mode]?r.mode:(r.target===10?"ten":"range");}
+function bestFor(player,target,blankMode,md){
   if(!player)return null;
-  const ts=player.records.filter(r=>r.target===target&&recBlank(r)===blankMode).map(r=>Number(r.time)).filter(Number.isFinite);
+  const ts=player.records.filter(r=>r.target===target&&recBlank(r)===blankMode&&(!md||recMode(r)===md||(!r.mode&&md!=="decompose"))).map(r=>Number(r.time)).filter(Number.isFinite);
   return ts.length?Math.min(...ts):null;
 }
 
@@ -335,7 +495,8 @@ const sndFanfare=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.28,i*.13));};
 /* ---------- screens ---------- */
 function show(name){
   screen=name;
-  ["home","game","result","records"].forEach(s=>$("screen-"+s).classList.toggle("hidden",s!==name));
+  ["cover","home","game","result","records"].forEach(s=>$("screen-"+s).classList.toggle("hidden",s!==name));
+  $("brandTitle").textContent=name==="cover"?"モードを えらんでね":(mode==="decompose"?"いくつといくつ":MODES[mode]);
 }
 function renderNameChoices(){
   const box=$("nameChoices");box.innerHTML="";
@@ -349,35 +510,53 @@ function renderNameChoices(){
 function renderHomeBest(){
   const name=$("nickname").value.trim();
   const p=name?playerByName(name):selected();
-  const best=bestFor(p,settings.target,settings.blankMode);
-  $("homeBest").textContent=best===null?"":`合計 ${settings.target} のベスト：${fmt(best)}`;
+  const best=bestFor(p,effTarget(),effBlank(),mode);
+  $("homeBest").textContent=best===null?"":`合計 ${effTarget()} のベスト：${fmt(best)}`;
 }
 function syncSettingsUI(){
-  $("targetSelect").value=settings.target;
-  $("blankSelect").value=settings.blankMode;
+  const ts=$("targetSelect");ts.innerHTML="";
+  if(mode==="decompose"){for(let n=3;n<=10;n++){const o=document.createElement("option");o.value=n;o.textContent=n;ts.appendChild(o);}ts.value=settings.decompTarget;ts.disabled=false;}
+  else if(mode==="ten"){const o=document.createElement("option");o.value=10;o.textContent="10（固定）";ts.appendChild(o);ts.value=10;ts.disabled=true;}
+  else{for(let n=5;n<=20;n++){const o=document.createElement("option");o.value=n;o.textContent=n;ts.appendChild(o);}ts.value=settings.target;ts.disabled=false;}
+  $("setupTitle").textContent=MODES[mode];
+  const bs=$("blankSelect");
+  bs.querySelector('option[value="top"]').disabled=mode!=="decompose";
+  bs.querySelector('option[value="top"]').hidden=mode!=="decompose";
+  bs.value=effBlank();
+  $("tapeLabel").classList.toggle("hidden",mode==="decompose");
+  $("boundaryLabel").classList.toggle("hidden",mode==="decompose");
+  $("blockLabel").classList.toggle("hidden",mode!=="decompose");
+  $("blockStyleLabel").classList.toggle("hidden",mode!=="decompose");
   $("tapeSelect").value=settings.tapeOn?"on":"off";
   $("boundarySelect").value=settings.boundaryOn?"on":"off";
+  $("blockSelect").value=settings.blockOn?"on":"off";
+  $("blockStyleSelect").value=settings.blockStyle;
+  $("blockStyleSelect").disabled=!settings.blockOn;
   $("soundSelect").value=settings.soundOn?"on":"off";
+  renderHomeBest();
+}
+function chooseMode(m){
+  mode=m;settings.mode=m;saveSettings();syncSettingsUI();show("home");
 }
 
 /* ---------- game ---------- */
 function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function makeQuestions(){
-  const target=settings.target,list=[];
+  const target=effTarget(),list=[];
   while(list.length<10){
-    // known-number pool 0..target-1; answer is then 1..target on either side
-    const pool=shuffleArr(Array.from({length:target},(_,i)=>i));
+    // ten/range: known 0..target-1 (answer 1..target) as before.
+    // decompose: left 0..target so 0 and target can appear as parts.
+    const pool=mode==="decompose"
+      ?shuffleArr(Array.from({length:target+1},(_,i)=>i))
+      :shuffleArr(Array.from({length:target},(_,i)=>i));
     for(const known of pool){
       if(list.length>=10)break;
-      let blank=settings.blankMode;
-      if(blank==="random")blank=Math.random()<.5?"left":"right";
-      const left=blank==="right"?known:target-known;
+      let blank=effBlank();
+      if(blank==="random")blank=mode==="decompose"?["left","right","top"][Math.floor(Math.random()*3)]:(Math.random()<.5?"left":"right");
+      const left=mode==="decompose"?known:(blank==="right"?known:target-known);
       const q={left,right:target-left,blank};
       const prev=list[list.length-1];
-      if(prev&&prev.left===q.left&&prev.blank===q.blank){
-        // swap with a later pool item if possible, else skip this round
-        continue;
-      }
+      if(prev&&prev.left===q.left&&prev.blank===q.blank)continue;
       list.push(q);
     }
   }
@@ -391,23 +570,56 @@ function startGame(){
   ensurePlayer(name);
   questions=makeQuestions();index=0;mistakes=0;firstTry=0;hadError=false;
   locked=false;entered=null;paused=false;elapsedBefore=0;
-  show("game");renderQuestion();startTimer();
+  $("stopBtn").textContent="ストップ";
+  show("game");renderQuestion();runCountdown();
+}
+function cancelCountdown(){countIds.forEach(clearTimeout);countIds=[];counting=false;$("countdown").classList.add("hidden");}
+function runCountdown(){
+  cancelCountdown();counting=true;stopTimer();
+  $("stTimer").textContent="⏱ "+fmt(0);
+  const box=$("countdown"),num=$("countdownNum");
+  box.classList.remove("hidden");renderGrid();
+  [3,2,1].forEach((n,i)=>{
+    countIds.push(setTimeout(()=>{num.textContent=n;num.style.animation="none";void num.offsetWidth;num.style.animation="";tone(660,.18,0);},i*800));
+  });
+  countIds.push(setTimeout(()=>{
+    box.classList.add("hidden");counting=false;elapsedBefore=0;renderGrid();startTimer();
+    tone(990,.3,0);
+  },3*800));
 }
 function startTimer(){
   stopTimer();startedAt=performance.now();
   timerId=setInterval(()=>{$("stTimer").textContent="⏱ "+fmt(currentElapsed());},50);
 }
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function blocksHTML(count,hiddenCount){
+  if(!settings.blockOn)return"";
+  if(hiddenCount)return'<span class="qmark">？</span>';
+  let h="";for(let i=0;i<count;i++)h+=`<span class="blk ${settings.blockStyle}"></span>`;
+  return h||'<span class="qmark">0</span>';
+}
+function renderBond(q,target){
+  const showVal=(blank,val)=>blank?(locked?val:(entered??"□")):val;
+  const cell=(blank,val)=>`<div class="bond-cell"><div class="bond-num${blank?" box"+(entered!==null||locked?" filled":""):""}">${showVal(blank,val)}</div><div class="blocks">${blocksHTML(val,blank&&!locked)}</div></div>`;
+  $("bond").innerHTML=
+    `<div class="bond-top${q.blank==="top"?" box"+(entered!==null||locked?" filled":""):""}">${showVal(q.blank==="top",target)}</div>`+
+    `<svg viewBox="0 0 340 52" preserveAspectRatio="none" aria-hidden="true"><path d="M170 2 L60 50 M170 2 L280 50" stroke="#24304a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`+
+    `<div class="bond-bottom">${cell(q.blank==="left",q.left)}${cell(q.blank==="right",q.right)}</div>`;
+}
 function renderQuestion(){
-  const q=questions[index],target=settings.target,leftBlank=q.blank==="left";
+  const q=questions[index],target=effTarget(),leftBlank=q.blank==="left";
+  const isBond=mode==="decompose";
+  $("equation").classList.toggle("hidden",isBond);
+  $("bond").classList.toggle("hidden",!isBond);
+  if(isBond)renderBond(q,target);
   const shownLeft=leftBlank?(locked?q.left:(entered??"□")):q.left;
   const shownRight=leftBlank?q.right:(locked?q.right:(entered??"□"));
   $("equation").innerHTML=
     `<span class="${leftBlank?"box"+(entered!==null||locked?" filled":""):""}">${shownLeft}</span><span>＋</span>`+
     `<span class="${!leftBlank?"box"+(entered!==null||locked?" filled":""):""}">${shownRight}</span><span>＝</span><span>${target}</span>`;
   // tape
-  const tape=$("tape");tape.classList.toggle("hidden",!settings.tapeOn);
-  if(settings.tapeOn){
+  const tape=$("tape");tape.classList.toggle("hidden",isBond||!settings.tapeOn);
+  if(!isBond&&settings.tapeOn){
     const lp=$("tapeLeft"),rp=$("tapeRight");
     lp.style.width=(q.left/target*100)+"%";rp.style.width=(q.right/target*100)+"%";
     lp.textContent=leftBlank?(locked?q.left:"□"):q.left;
@@ -423,7 +635,7 @@ function renderQuestion(){
   }
   $("stName").textContent="なまえ："+(selected()?selected().name:"");
   $("stCount").textContent=`${index+1} / 10 もん`;
-  const best=bestFor(selected(),target,settings.blankMode);
+  const best=bestFor(selected(),target,effBlank(),mode);
   $("stBest").textContent="ベスト："+(best===null?"―":fmt(best));
   $("progressBar").style.width=(index*10)+"%";
   if(!locked&&!paused){$("feedback").textContent="こたえを タッチ";$("feedback").className="feedback";}
@@ -431,21 +643,21 @@ function renderQuestion(){
 }
 function renderGrid(){
   const grid=$("grid");grid.innerHTML="";
-  const target=settings.target;
+  const target=effTarget();
   const landscape=window.innerWidth>=window.innerHeight;
-  const cols=target<=10?5:(landscape?10:5);
+  const cols=mode==="decompose"?Math.ceil((target+1)/2):target<=10?5:(landscape?10:5);
   grid.style.gridTemplateColumns=`repeat(${cols},1fr)`;
-  for(let n=1;n<=target;n++){
+  for(let n=(mode==="decompose"?0:1);n<=target;n++){
     const b=document.createElement("button");b.type="button";b.textContent=n;
-    b.style.background=COLORS[(n-1)%COLORS.length];
-    b.disabled=locked||paused;
+    b.style.background=COLORS[((n-1)%COLORS.length+COLORS.length)%COLORS.length];
+    b.disabled=locked||paused||counting;
     b.onclick=()=>answer(n);
     grid.appendChild(b);
   }
 }
 function answer(n){
-  if(screen!=="game"||locked||paused)return;
-  const q=questions[index],value=q.blank==="left"?q.left:q.right;
+  if(screen!=="game"||locked||paused||counting)return;
+  const q=questions[index],value=q.blank==="left"?q.left:q.blank==="top"?effTarget():q.right;
   entered=n;
   if(n!==value){
     mistakes++;hadError=true;sndWrong();renderQuestion();
@@ -462,7 +674,7 @@ function answer(n){
   },430);
 }
 function rankFor(time,mistakeCount,target,blankMode){
-  if(target!==10||blankMode!=="right")return{rank:null,reason:"outside"};
+  if(mode!=="ten"||target!==10||blankMode!=="right")return{rank:null,reason:"outside"};
   if(mistakeCount>0)return{rank:null,reason:"mistakes"};
   for(const[limit,name]of RANKS){
     if(time<=limit){
@@ -475,22 +687,22 @@ function rankFor(time,mistakeCount,target,blankMode){
 function finish(){
   const elapsed=currentElapsed();stopTimer();
   const p=selected();
-  const priorBest=bestFor(p,settings.target,settings.blankMode);
-  const rec={target:settings.target,time:elapsed,mistakes,firstTry,correct:firstTry,total:10,
-    date:new Date().toISOString(),blankMode:settings.blankMode,boundaryOn:settings.boundaryOn};
+  const priorBest=bestFor(p,effTarget(),effBlank(),mode);
+  const rec={mode,target:effTarget(),time:elapsed,mistakes,firstTry,correct:firstTry,total:10,
+    date:new Date().toISOString(),blankMode:effBlank(),boundaryOn:settings.boundaryOn};
   if(p){p.records.push(rec);savePlayers();}
   const isBest=priorBest!==null&&elapsed<priorBest;
   $("celebrate").classList.toggle("hidden",!isBest);
   if(isBest)sndFanfare();
   $("resultTime").textContent=fmt(elapsed);
   $("resultDetail").textContent=`まちがい ${mistakes}回　正答率 ${firstTry*10}％（1回目で正解 ${firstTry} / 10問）`;
-  const r=rankFor(elapsed,mistakes,settings.target,settings.blankMode);
+  const r=rankFor(elapsed,mistakes,effTarget(),effBlank());
   if(r.rank){
     $("resultRank").textContent="🏅 "+r.rank;
     $("resultRankNext").textContent=r.next?`次の「${r.next.name}」まで あと${r.next.gap.toFixed(2)}秒`:"最高の段位です！";
   }else if(r.reason==="outside"){
     $("resultRank").textContent="";
-    $("resultRankNext").textContent="段位は 合計10・□右のみ のときにつきます。";
+    $("resultRankNext").textContent="段位は「10をつくろう」・□右のみ のときにつきます。";
   }else if(r.reason==="mistakes"){
     $("resultRank").textContent="";
     $("resultRankNext").textContent="ノーミスで 段位がつきます。";
@@ -502,10 +714,11 @@ function finish(){
 }
 
 /* ---------- records ---------- */
-function blankLabel(m){return m==="left"?"□左":m==="random"?"□左右":"□右";}
+function blankLabel(m){return m==="left"?"□左":m==="random"?"□ランダム":m==="top"?"□上":"□右";}
+function modeLabel(m){return m==="decompose"?"いくつといくつ":m==="range"?"5～20":"10をつくろう";}
 function dateLabel(iso){const d=new Date(iso);return isNaN(d)?"":`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;}
 function recordRows(records){
-  return records.map((r,i)=>`<tr><td>${i+1}回目</td><td>${esc(dateLabel(r.date))}</td><td>合計 ${r.target}</td><td>${blankLabel(recBlank(r))}</td><td>${r.firstTry!==undefined?r.firstTry*10+"％":"―"}</td><td>${fmt(r.time)}</td><td>まちがい ${r.mistakes??0}回</td></tr>`).join("");
+  return records.map((r,i)=>`<tr><td>${i+1}回目</td><td>${esc(dateLabel(r.date))}</td><td>${modeLabel(recMode(r))}・合計 ${r.target}</td><td>${blankLabel(recBlank(r))}</td><td>${r.firstTry!==undefined?r.firstTry*10+"％":"―"}</td><td>${fmt(r.time)}</td><td>まちがい ${r.mistakes??0}回</td></tr>`).join("");
 }
 function lineGraph(series,yMax,yLabel,formatY){
   // series: [{name,color,points:[{x,y}]}]
@@ -536,15 +749,15 @@ function openRecords(teacher){
   }
   const groups=new Map();
   p.records.forEach(r=>{
-    const key=r.target+"|"+recBlank(r);
+    const key=recMode(r)+"|"+r.target+"|"+recBlank(r);
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(r);
   });
   let html=`<h2>${esc(p.name)} さんのきろく（${p.records.length}回）</h2>`;
   [...groups.entries()].sort().forEach(([key,recs])=>{
-    const[target,blank]=key.split("|");
+    const[md,target,blank]=key.split("|");
     const best=Math.min(...recs.map(r=>Number(r.time)));
-    html+=`<h3>合計 ${target}・${blankLabel(blank)}（ベスト ${fmt(best)}）</h3>
+    html+=`<h3>${modeLabel(md)}・合計 ${target}・${blankLabel(blank)}（ベスト ${fmt(best)}）</h3>
       <table><thead><tr><th>何回目</th><th>日付</th><th>合計</th><th>□</th><th>正答率</th><th>タイム</th><th></th></tr></thead>
       <tbody>${recordRows(recs)}</tbody></table>`;
   });
@@ -597,6 +810,7 @@ function importData(data){
       p.records.push({target:Number(r.target),time:Number(r.time),mistakes:Number(r.mistakes||0),
         ...(r.firstTry!==undefined?{firstTry:Number(r.firstTry),correct:Number(r.firstTry),total:10}:{}),
         date:r.date||new Date().toISOString(),blankMode:r.blankMode||"right",
+        ...(MODES[r.mode]?{mode:r.mode}:{}),
         ...(r.boundaryOn!==undefined?{boundaryOn:!!r.boundaryOn}:{})});
       added++;
     });
@@ -609,16 +823,14 @@ function ioMessage(msg){$("ioMsg").textContent=msg;}
 
 /* ---------- events ---------- */
 function init(){
+  mode=MODES[settings.mode]?settings.mode:"ten";
   const ts=$("targetSelect");
-  for(let n=5;n<=20;n++){const o=document.createElement("option");o.value=n;o.textContent=n;ts.appendChild(o);}
-  syncSettingsUI();
+  syncSettingsUI();show("cover");
   const sel=selected();if(sel)$("nickname").value=sel.name;
   renderNameChoices();renderHomeBest();
 
-  $("settingsBtn").onclick=()=>{
-    if(screen!=="home")show("home");
-    $("settingsPanel").classList.toggle("hidden");
-  };
+  document.querySelectorAll(".mode-card").forEach(b=>b.onclick=()=>chooseMode(b.dataset.mode));
+  $("backCoverBtn").onclick=()=>show("cover");
   $("recordsBtn").onclick=()=>{
     const name=$("nickname").value.trim();
     openRecords(name.toLowerCase()==="teacher");
@@ -626,21 +838,23 @@ function init(){
   $("startBtn").onclick=startGame;
   $("nickname").addEventListener("input",renderHomeBest);
   $("nickname").addEventListener("keydown",e=>{if(e.key==="Enter")startGame();});
-  ts.onchange=()=>{settings.target=Number(ts.value);saveSettings();renderHomeBest();};
-  $("blankSelect").onchange=e=>{settings.blankMode=e.target.value;saveSettings();renderHomeBest();};
+  ts.onchange=()=>{if(mode==="decompose")settings.decompTarget=Number(ts.value);else if(mode==="range")settings.target=Number(ts.value);saveSettings();renderHomeBest();};
+  $("blankSelect").onchange=e=>{if(mode==="decompose")settings.decompBlank=e.target.value;else settings.blankMode=e.target.value;saveSettings();renderHomeBest();};
+  $("blockSelect").onchange=e=>{settings.blockOn=e.target.value==="on";saveSettings();syncSettingsUI();};
+  $("blockStyleSelect").onchange=e=>{settings.blockStyle=e.target.value;saveSettings();};
   $("tapeSelect").onchange=e=>{settings.tapeOn=e.target.value==="on";saveSettings();};
   $("boundarySelect").onchange=e=>{settings.boundaryOn=e.target.value==="on";saveSettings();};
   $("soundSelect").onchange=e=>{settings.soundOn=e.target.value==="on";saveSettings();};
 
   $("stopBtn").onclick=()=>{
-    if(screen!=="game"||locked)return;
+    if(screen!=="game"||locked||counting)return;
     if(!paused){elapsedBefore=currentElapsed();paused=true;stopTimer();$("stopBtn").textContent="つづける";
       $("feedback").textContent="いちじていし中";$("feedback").className="feedback";}
     else{paused=false;$("stopBtn").textContent="ストップ";startTimer();}
     renderGrid();
   };
-  $("restartBtn").onclick=()=>{if(pendingId)clearTimeout(pendingId);$("stopBtn").textContent="ストップ";startGame();};
-  $("quitBtn").onclick=()=>{if(pendingId)clearTimeout(pendingId);stopTimer();show("home");};
+  $("restartBtn").onclick=()=>{if(pendingId)clearTimeout(pendingId);cancelCountdown();$("stopBtn").textContent="ストップ";startGame();};
+  $("quitBtn").onclick=()=>{if(pendingId)clearTimeout(pendingId);cancelCountdown();stopTimer();show("home");};
   $("againBtn").onclick=startGame;
   $("resultRecordsBtn").onclick=()=>openRecords(false);
   $("resultHomeBtn").onclick=()=>show("home");
@@ -674,6 +888,5 @@ function init(){
 }
 init();
 </script>
-<a class="icoa-home-link icoa-home-fixed" href="https://icoaplus.github.io/materials/">ホームにもどる</a>
 </body>
 </html>
