@@ -82,6 +82,55 @@ details.io-box:not([open])>*:not(summary){display:none!important}
 .result-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .result-btns button{padding:14px 26px;border:0;border-radius:16px;font-size:1.2rem;font-weight:900;background:#eef6fa;color:var(--ink);box-shadow:0 4px 0 rgba(36,48,74,.2)}
 .result-btns .primary{background:var(--coral);color:#fff;box-shadow:0 5px 0 #c94444}
+@media (max-width:640px){
+  .brand{gap:6px}.brand small{display:none}
+  .brand h1{font-size:.95rem}
+  .badge{width:36px;height:36px;font-size:1.3rem}
+  .actions{gap:5px}.util{padding:5px 7px;font-size:.8rem;min-height:38px}
+  .rank-list table{font-size:.88rem}
+  .rank-list th,.rank-list td{padding:5px 5px}
+  .rank-form input{width:132px}
+}
+@media (min-width:641px){
+  .grid{width:min(860px,100%);margin-inline:auto}
+  .grid button{width:100%;max-width:108px;justify-self:center;aspect-ratio:5/4;padding:0}
+}
+/* ranking */
+.ranking-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(680px,100%);margin:0 auto}
+.ranking-wrap h2{margin:2px 0 0;font-size:clamp(1.25rem,4vw,1.8rem);text-align:center}
+.rank-selects{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rank-selects select{padding:7px 10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:800}
+.rank-submit{width:100%;border:3px solid #f2d492;border-radius:18px;background:#fffaf0;padding:10px 14px;text-align:center}
+.rank-submit .your{font-weight:900;font-size:1.05rem}
+.rank-form{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
+.rank-form input{width:150px;padding:9px;font-size:1.15rem;text-align:center;border:3px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+.rank-form button{padding:10px 20px;border:0;border-radius:14px;font-size:1.05rem;font-weight:900;background:var(--coral);color:#fff;box-shadow:0 4px 0 #c94444}
+.rank-form button:disabled{opacity:.55}
+.rank-note{color:var(--muted);font-size:.8rem;line-height:1.5;margin-top:6px}
+.rank-msg{min-height:1.3em;font-weight:900;color:#26799b;margin-top:4px}
+.rank-list{flex:1;min-height:0;width:100%;overflow-y:auto;border:2px solid var(--line);border-radius:14px;background:#fff}
+.rank-list table{font-size:1rem}
+.rank-list th,.rank-list td{white-space:nowrap;padding:6px 7px}
+.rank-list table{table-layout:fixed}
+.rank-list th:nth-child(1),.rank-list td:nth-child(1){width:46px}
+.rank-list th:nth-child(3),.rank-list td:nth-child(3){width:78px}
+.rank-list th:nth-child(4),.rank-list td:nth-child(4){width:58px}
+.rank-list th:nth-child(5),.rank-list td:nth-child(5){width:70px}
+.rank-list td:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+.rank-list tr.me{background:#fff3cd;font-weight:900}
+.rank-del{background:none;border:0;color:#c62828;font-weight:800;text-decoration:underline;padding:4px}
+.result-ranking{border:3px solid #f2d492;border-radius:18px;background:#fffaf0;padding:10px 18px;text-align:center}
+.result-ranking p{margin:0 0 8px;font-weight:800}
+.result-ranking button{padding:12px 26px;border:0;border-radius:16px;font-size:1.15rem;font-weight:900;background:#f5a623;color:#fff;box-shadow:0 4px 0 #c77f0a}
+.result-ranking .rank-note{margin-top:8px}
+@media (max-height:720px){
+  .ranking-wrap{gap:5px}.rank-submit{padding:7px 12px}.rank-form{margin-top:5px}
+  .rank-form input{padding:6px;font-size:1rem}.rank-form button{padding:7px 16px}
+  .rank-note{font-size:.72rem;line-height:1.35}.rank-list table{font-size:.9rem}
+  .result-ranking{padding:7px 14px}.result-ranking button{padding:8px 20px}
+  .result-wrap{gap:4px}.result-time{font-size:clamp(2rem,8vw,3.4rem)}
+  .result-btns{margin-top:4px}.result-btns button{padding:9px 18px;font-size:1.05rem}
+}
 /* records */
 .records-wrap{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
 .records-wrap h2{margin:4px 0 10px}
@@ -365,6 +414,7 @@ th{background:#f2fbff}
   <div class="top">
     <div class="brand"><div class="badge">＋</div><div><small>ほすうゲーム</small><h1 id="brandTitle">モードを えらんでね</h1></div></div>
     <div class="actions">
+      <button type="button" class="util" id="rankingBtn">🏆 ランキング</button>
       <button type="button" class="util" id="recordsBtn">📈 きろく</button>
     </div>
   </div>
@@ -531,12 +581,45 @@ th{background:#f2fbff}
       <div class="result-detail" id="resultDetail"></div>
       <div class="rank" id="resultRank"></div>
       <div class="rank-next" id="resultRankNext"></div>
+      <div class="result-ranking">
+        <p id="resultRankingLabel">ランキングに のせる？</p>
+        <button type="button" id="resultRankingBtn">🏆 ランキングにのせる</button>
+        <div class="rank-note">のせたい人だけ。押さなければ、何も送られません。<br>ニックネームだけ送られます。本名や学校の名前は入れないでね。</div>
+      </div>
       <div class="result-btns">
         <button type="button" class="primary" id="againBtn">もう一度</button>
         <button type="button" id="resultRecordsBtn">きろくを見る</button>
         <button type="button" id="resultHomeBtn">設定に戻る</button>
       </div>
     </div>
+  </section>
+
+  <!-- ranking -->
+  <section class="screen hidden" id="screen-ranking">
+    <div class="ranking-wrap">
+      <h2>🏆 ランキング</h2>
+      <div class="rank-selects">
+        <select id="rankModeSelect" aria-label="モード">
+          <option value="decompose">① いくつといくつ</option>
+          <option value="ten">② 10をつくろう</option>
+          <option value="range">③ 5～20をつくろう</option>
+        </select>
+        <select id="rankTargetSelect" aria-label="合計の数"></select>
+      </div>
+      <div class="rank-submit" id="rankSubmitBox">
+        <div class="your" id="rankYour"></div>
+        <div class="rank-form">
+          <input id="rankNickname" type="text" maxlength="12" autocomplete="off" placeholder="ニックネーム" aria-label="ニックネーム">
+          <input id="rankPasscode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="合言葉 数字4けた" aria-label="合言葉 数字4けた">
+          <button type="button" id="rankSubmitBtn">のせる</button>
+        </div>
+        <div class="rank-msg" id="rankMsg" role="status"></div>
+        <div class="rank-note">送られるのはニックネーム・タイム・まちがい回数だけ。本名・学校名は入れないでね。合言葉は消すとき・更新するときに使います。</div>
+      </div>
+      <div class="rank-list" id="rankList"><div class="empty">読みこみ中…</div></div>
+      <button type="button" class="rank-del" id="rankDeleteBtn">自分の記録を消す（合言葉が必要）</button>
+    </div>
+    <div class="game-btns"><button type="button" id="rankingBackBtn">もどる</button></div>
   </section>
 
   <!-- records -->
@@ -565,6 +648,7 @@ let screen="cover", questions=[], index=0, mistakes=0, firstTry=0, hadError=fals
 let locked=false, entered=null, paused=false, counting=false, countIds=[];
 let startedAt=0, elapsedBefore=0, timerId=null, pendingId=null;
 let teacherSelected=new Set();
+let lastResult=null, rankingReturn="cover";
 
 function loadPlayers(){
   try{const p=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(p)?p.filter(x=>x&&typeof x.name==="string").map(x=>({id:String(x.id||x.name),name:x.name,records:Array.isArray(x.records)?x.records:[]})):[];}
@@ -631,10 +715,10 @@ const sndFanfare=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.28,i*.13));};
 /* ---------- screens ---------- */
 function show(name){
   screen=name;
-  ["cover","home","game","result","records"].forEach(s=>$("screen-"+s).classList.toggle("hidden",s!==name));
+  ["cover","home","game","result","records","ranking"].forEach(s=>$("screen-"+s).classList.toggle("hidden",s!==name));
   window.scrollTo(0,0);
-  document.querySelectorAll(".cover-wrap,.setup-wrap,.result-wrap,.records-wrap").forEach(el=>{el.scrollTop=0;});
-  $("brandTitle").textContent=name==="cover"?"モードを えらんでね":(mode==="decompose"?"いくつといくつ":MODES[mode]);
+  document.querySelectorAll(".cover-wrap,.setup-wrap,.result-wrap,.records-wrap,.rank-list").forEach(el=>{el.scrollTop=0;});
+  $("brandTitle").textContent=name==="cover"?"モードを えらんでね":name==="ranking"?"ランキング":(mode==="decompose"?"いくつといくつ":MODES[mode]);
 }
 function renderNameChoices(){
   const box=$("nameChoices");box.innerHTML="";
@@ -848,7 +932,72 @@ function finish(){
     $("resultRank").textContent="";
     $("resultRankNext").textContent=`「${r.next.name}」まで あと${r.next.gap.toFixed(2)}秒`;
   }
+  lastResult={mode,target:effTarget(),time:elapsed,mistakes,blankMode:effBlank(),nickname:p?p.name:$("nickname").value.trim()};
+  $("resultRankingLabel").textContent=`${modeLabel(mode)}・合計 ${effTarget()} のランキングに のせる？`;
   show("result");renderNameChoices();renderHomeBest();
+}
+
+/* ---------- ranking ---------- */
+const RANK_API="https://hosuu-ranking.icoaplus-matsuyama.workers.dev/api/ranking";
+function rankBoardLabel(md,target){return `${modeLabel(md)}・合計 ${target}`;}
+function rankTargets(md){return md==="decompose"?[3,4,5,6,7,8,9,10]:md==="ten"?[10]:[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];}
+function syncRankTargets(md,sel){
+  const ts=$("rankTargetSelect");ts.innerHTML="";
+  rankTargets(md).forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent="合計 "+n;ts.appendChild(o);});
+  ts.value=rankTargets(md).includes(sel)?sel:rankTargets(md)[0];
+}
+function renderRankList(list){
+  const me=$("rankNickname").value.trim();
+  if(!list||!list.length){$("rankList").innerHTML='<div class="empty">まだ誰ものせていません。最初の1人になろう！</div>';return;}
+  $("rankList").innerHTML="<table><thead><tr><th>順位</th><th>なまえ</th><th>タイム</th><th>まちがい</th><th>段位</th></tr></thead><tbody>"+
+    list.map(e=>`<tr class="${e.nickname===me?"me":""}"><td>${e.rank}位</td><td>${esc(e.nickname)}</td><td>${fmt(e.time)}</td><td>${e.mistakes}回</td><td>${esc(e.dan||"―")}</td></tr>`).join("")+
+    "</tbody></table>";
+}
+function syncRankSubmit(){
+  const md=$("rankModeSelect").value,target=Number($("rankTargetSelect").value);
+  const canSubmit=lastResult&&lastResult.mode===md&&lastResult.target===target;
+  $("rankSubmitBtn").disabled=!canSubmit;
+  $("rankYour").textContent=canSubmit
+    ?`あなたの記録：${rankBoardLabel(md,target)}　${fmt(lastResult.time)}　まちがい ${lastResult.mistakes}回`
+    :`${rankBoardLabel(md,target)} のランキングです。のせるには、このモードで10問おわってから来てね。`;
+}
+async function loadRanking(){
+  const md=$("rankModeSelect").value,target=Number($("rankTargetSelect").value);
+  syncRankSubmit();
+  $("rankList").innerHTML='<div class="empty">読みこみ中…</div>';
+  try{
+    const r=await fetch(`${RANK_API}?mode=${md}&target=${target}`);
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||"");
+    renderRankList(d.list);
+  }catch(e){$("rankList").innerHTML='<div class="empty">読みこめませんでした。インターネットにつながっているか見てね。</div>';}
+}
+function openRanking(fromResult){
+  rankingReturn=fromResult?"result":screen;
+  const md=fromResult&&lastResult?lastResult.mode:mode;
+  const target=fromResult&&lastResult?lastResult.target:effTarget();
+  $("rankModeSelect").value=md;syncRankTargets(md,target);
+  $("rankNickname").value=(fromResult&&lastResult&&lastResult.nickname)||$("nickname").value.trim();
+  $("rankPasscode").value="";$("rankMsg").textContent="";
+  show("ranking");loadRanking();
+}
+async function sendRanking(action){
+  const md=$("rankModeSelect").value,target=Number($("rankTargetSelect").value);
+  const nickname=$("rankNickname").value.trim(),passcode=$("rankPasscode").value.trim();
+  if(!nickname){$("rankMsg").textContent="ニックネームを入れてね。本名は入れないでね。";return;}
+  if(!/^[0-9]{4}$/.test(passcode)){$("rankMsg").textContent="合言葉は数字4けたで入れてね。";return;}
+  if(action==="submit"&&!(lastResult&&lastResult.mode===md&&lastResult.target===target)){
+    $("rankMsg").textContent="のせる記録がありません。このモードで10問おわってから来てね。";return;}
+  $("rankMsg").textContent="送っています…";$("rankSubmitBtn").disabled=true;
+  try{
+    const r=await fetch(RANK_API,{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({action,mode:md,target,nickname,passcode,
+        ...(action==="submit"?{time:lastResult.time,mistakes:lastResult.mistakes,blankMode:lastResult.blankMode}:{})})});
+    const d=await r.json();
+    $("rankMsg").textContent=d.message||d.error||"";
+    if(d.list)renderRankList(d.list);
+  }catch(e){$("rankMsg").textContent="送れませんでした。もう一度ためしてね。";}
+  syncRankSubmit();
 }
 
 /* ---------- records ---------- */
@@ -997,6 +1146,14 @@ function init(){
   $("resultRecordsBtn").onclick=()=>openRecords(false);
   $("resultHomeBtn").onclick=()=>show("home");
   $("recordsBackBtn").onclick=()=>show("home");
+  $("rankingBtn").onclick=()=>openRanking(false);
+  $("resultRankingBtn").onclick=()=>openRanking(true);
+  $("rankingBackBtn").onclick=()=>show(rankingReturn==="ranking"?"cover":rankingReturn);
+  $("rankModeSelect").onchange=e=>{syncRankTargets(e.target.value,effTarget());$("rankMsg").textContent="";loadRanking();};
+  $("rankTargetSelect").onchange=()=>{$("rankMsg").textContent="";loadRanking();};
+  $("rankSubmitBtn").onclick=()=>sendRanking("submit");
+  $("rankDeleteBtn").onclick=()=>sendRanking("delete");
+  $("rankNickname").addEventListener("input",()=>{const l=$("rankList");});
   window.addEventListener("resize",()=>{if(screen==="game")renderGrid();});
   document.addEventListener("contextmenu",e=>e.preventDefault());
 
