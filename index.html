@@ -802,12 +802,12 @@ function runCountdown(){
   const box=$("countdown"),num=$("countdownNum");
   box.classList.remove("hidden");renderGrid();
   [3,2,1].forEach((n,i)=>{
-    countIds.push(setTimeout(()=>{num.textContent=n;num.style.animation="none";void num.offsetWidth;num.style.animation="";tone(660,.18,0);},i*800));
+    countIds.push(setTimeout(()=>{num.textContent=n;num.style.animation="none";void num.offsetWidth;num.style.animation="";tone(660,.18,0);},i*1000));
   });
   countIds.push(setTimeout(()=>{
     box.classList.add("hidden");counting=false;elapsedBefore=0;renderGrid();startTimer();
     tone(990,.3,0);
-  },3*800));
+  },3*1000));
 }
 function startTimer(){
   stopTimer();startedAt=performance.now();
@@ -867,8 +867,9 @@ function renderGrid(){
   const grid=$("grid");grid.innerHTML="";
   const target=effTarget();
   const landscape=window.innerWidth>=window.innerHeight;
-  const cols=mode==="decompose"?Math.ceil((target+1)/2):target<=10?5:(landscape?10:5);
-  grid.style.gridTemplateColumns=window.innerWidth>=641?`repeat(${cols},minmax(0,108px))`:`repeat(${cols},1fr)`;
+  const pc=window.innerWidth>=641;
+  const cols=mode==="decompose"?(pc?target+1:Math.ceil((target+1)/2)):target<=10?5:(landscape?10:5);
+  grid.style.gridTemplateColumns=pc?`repeat(${cols},minmax(0,108px))`:`repeat(${cols},1fr)`;
   for(let n=(mode==="decompose"?0:1);n<=target;n++){
     const b=document.createElement("button");b.type="button";b.textContent=n;
     b.style.background=COLORS[((n-1)%COLORS.length+COLORS.length)%COLORS.length];
