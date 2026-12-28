@@ -186,7 +186,7 @@ th{background:#f2fbff}
 .blk.square{border-radius:5px;background:#2b7bbb;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .blk.ladybug{border-radius:50%;background:radial-gradient(circle at 50% 18%,#333 0 22%,transparent 23%),radial-gradient(circle at 32% 55%,#333 0 11%,transparent 12%),radial-gradient(circle at 68% 55%,#333 0 11%,transparent 12%),radial-gradient(circle at 50% 78%,#333 0 11%,transparent 12%),linear-gradient(to right,transparent 47%,#333 47%,#333 53%,transparent 53%),#e95959}
 @media (max-width:640px){
-  .brand h1{font-size:.98rem}.brand small{font-size:.68rem}.badge{width:38px;height:38px;font-size:1.4rem}
+  .brand h1{font-size:.94rem}.brand small{font-size:.68rem}.badge{width:38px;height:38px;font-size:1.4rem}
   .settings-grid{grid-template-columns:1fr 1fr;gap:8px 10px}
   .settings{padding:12px}
   .util{padding:6px 10px}
@@ -349,6 +349,37 @@ th{background:#f2fbff}
   .mode-card h2{font-size:1rem}
   .mode-card p{font-size:.85rem;line-height:1.35}
 }
+/* phone header + setup fit: title never ellipsizes, settings box bottom always visible */
+@media (max-width:640px){
+  .top{gap:6px}
+  .brand{gap:4px;flex:1}
+  .badge{width:32px;height:32px;font-size:1.15rem;border-radius:10px}
+  .brand small{display:none}
+  .brand h1{font-size:.94rem;letter-spacing:-.02em;overflow:visible;text-overflow:clip}
+  .actions{gap:3px}
+  .util{min-height:38px;padding:4px 5px;font-size:.78rem;border-radius:10px}
+  .screen{margin-top:5px}
+  .setup-wrap{gap:3px;padding:1px 2px}
+  .steps{font-size:.76rem}
+  .steps .on{padding:2px 9px}
+  .setup-title{font-size:1.08rem;line-height:1.15}
+  .nick-box{flex:none}
+  .nick-box label{font-size:.92rem}
+  .nick-box input{margin-top:2px;padding:4px 10px;font-size:1.05rem;border-width:2px;border-radius:12px}
+  .name-choices{margin-top:4px;gap:5px}
+  .name-choices button{padding:3px 13px;font-size:.92rem}
+  .hint{margin-top:3px;font-size:.7rem;line-height:1.3}
+  .home-best{font-size:.85rem;line-height:1.25}
+  .settings{flex:none;padding:8px 11px;border-width:2px;border-radius:16px}
+  .settings h2{font-size:.92rem;margin-bottom:4px}
+  .settings-grid{gap:4px 9px}
+  .settings-grid label{gap:1px;font-size:.86rem;line-height:1.25}
+  .settings-grid select{padding:3px 6px;font-size:.95rem;border-radius:10px;min-height:34px}
+  .io-box{margin-top:6px;padding-top:5px;font-size:.92rem}
+  .setup-foot{padding-top:5px;gap:4px}
+  .start-btn{padding:9px;font-size:1.3rem;border-radius:16px}
+  .back-btn{padding:5px 15px;font-size:.95rem}
+}
 </style>
 <style id="icoa-home-link-style">
 .icoa-home-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:44px!important;padding:0 18px!important;font-size:15px!important;font-weight:700!important;line-height:1.2!important;color:#0b5563!important;background:rgba(255,255,255,.92)!important;border:2px solid #0e7c86!important;border-radius:999px!important;box-shadow:0 2px 8px rgba(15,60,70,.20)!important;text-decoration:none!important;white-space:nowrap!important;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif!important}
@@ -412,7 +443,7 @@ th{background:#f2fbff}
 <body>
 <div class="app"><div class="card">
   <div class="top">
-    <div class="brand"><div class="badge">＋</div><div><small>ほすうゲーム</small><h1 id="brandTitle">モードを えらんでね</h1></div></div>
+    <div class="brand"><div class="badge">＋</div><div><small>ほすうゲーム</small><h1 id="brandTitle">モードをえらんでね</h1></div></div>
     <div class="actions">
       <button type="button" class="util" id="rankingBtn">🏆 ランキング</button>
       <button type="button" class="util" id="recordsBtn">📈 きろく</button>
@@ -718,7 +749,7 @@ function show(name){
   ["cover","home","game","result","records","ranking"].forEach(s=>$("screen-"+s).classList.toggle("hidden",s!==name));
   window.scrollTo(0,0);
   document.querySelectorAll(".cover-wrap,.setup-wrap,.result-wrap,.records-wrap,.rank-list").forEach(el=>{el.scrollTop=0;});
-  $("brandTitle").textContent=name==="cover"?"モードを えらんでね":name==="ranking"?"ランキング":(mode==="decompose"?"いくつといくつ":MODES[mode]);
+  $("brandTitle").textContent=name==="cover"?"モードをえらんでね":name==="ranking"?"ランキング":(mode==="decompose"?"いくつといくつ":MODES[mode]);
 }
 function renderNameChoices(){
   const box=$("nameChoices");box.innerHTML="";
